@@ -6,6 +6,18 @@ All notable changes to skycast are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-07
+
+### Security
+
+- Updated `serde_json` to 1.0.157 for RUSTSEC-2026-0650 (stack overflow when parsing deeply
+  nested untrusted JSON, such as a malformed API response) and RUSTSEC-2026-0649
+  (`RawValue` skipped JSON validation; skycast doesn't use it).
+
+### Changed
+
+- Updated `pin-project-lite` from 0.2.17, which was yanked, to 0.2.19.
+
 ## [0.2.0] - 2026-11-23
 
 ### Added
@@ -113,7 +125,8 @@ cargo install --git https://github.com/tlpinney/skycast --tag v0.1.0-alpha.1
 - Retries for temporary network failures.
 - Data from Open-Meteo, the National Weather Service, RainViewer and NOAA; no API keys.
 
-[Unreleased]: https://github.com/tlpinney/skycast/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/tlpinney/skycast/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/tlpinney/skycast/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/tlpinney/skycast/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tlpinney/skycast/compare/v0.1.0-alpha.3...v0.1.0
 [0.1.0-alpha.3]: https://github.com/tlpinney/skycast/compare/v0.1.0-alpha.2...v0.1.0-alpha.3
